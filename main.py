@@ -1,26 +1,27 @@
-from math import sqrt
-
-#### Fonction secondaire
+import math
 
 
-def isprime(p):
+def isprime(n: int) -> bool:
+    if n <= 1:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
 
-    # votre code ici
-
-    pass
-
-#### Fonction principale
+    limit = math.isqrt(n)
+    for i in range(3, limit + 1, 2):
+        if n % i == 0:
+            return False
+    return True
 
 
 def main():
+    print("--- Tests de la fonction isprime ---")
+    tests = [-5, 0, 1, 2, 3, 17, 97, 4, 9, 15, 100]
 
-    # vos appels à la fonction secondaire ici
-
-    for n in range(100):
-        if isprime(n):
-            print(n, end=", ")
-
-    print()
+    for t in tests:
+        print(f"isprime({t}) : {isprime(t)}")
 
 
 if __name__ == "__main__":
